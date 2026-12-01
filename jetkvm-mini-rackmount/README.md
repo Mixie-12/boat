@@ -1,111 +1,115 @@
-# 19" 1U rack mount for 7x JetKVM Mini
+# 19" 2U rack mount for 7x JetKVM Mini, screens visible
 
-A 3D-printable 1U tray that holds **seven JetKVM Mini** units with every bay's cables routed and strapped. The OpenSCAD source is parametric. Ready-to-print STLs are in [`stl/`](stl/).
+A 3D-printable 2U tray that holds **seven JetKVM Mini** units with **every screen visible from the front**, and with each bay's cables routed and strapped. The OpenSCAD source is parametric. Ready-to-print STLs are in [`stl/`](stl/).
 
-![Front, with ghost devices and cables](images/assembly_front.png)
-![Rear cable lanes](images/assembly_rear.png)
+![Front](images/front.png)
+![Screens through the front windows](images/front_closeup.png)
+
+## Why 2U and tilted
+
+The Mini's screen covers its 42 × 42 mm face, and the ports sit on an edge next to that face. Facing the screen straight forward would point the ports into the unit above, and a 1U slot is only 44.45 mm tall. So each Mini sits in a V-shaped cradle **tilted back 45°**:
+
+* the screen faces up and forward through a 40 × 53 mm window in the front panel. You can read it from straight ahead and when looking down at the rack. It's the same as on a desk with the cables facing away from you.
+* the ports face up and back, so the cables only bend 45° to lie on a raised rear cable deck.
+* gravity holds each Mini in its V. The snap hooks only stop it being pulled out.
+
+![Side cutaway](images/side_cutaway.png)
 
 ## What you get
 
 | | |
 |---|---|
-| Size | 482.6 mm (19") wide, 43.6 mm tall (1U), 160 mm deep behind the rack rail |
-| Bays | 7, on a 60 mm pitch. Each device lies display-up with its port edge facing the rear |
-| Retention | Tool-free snap-in. A front ledge holds the front edge, two flex hooks hold the rear edge, and a 1.2 mm floor recess stops sliding |
-| Front | Per bay: a window onto the device's front edge, a recess for **12 mm label tape** (hostname), and a bay number |
-| Cabling | One cable lane per bay, separated by dividers. Each lane has **two strap anchors** (tunnels for 12 mm hook-and-loop straps or zip ties), a rounded rear edge for the bend, and the bay number molded into the floor so you can tell cables apart from behind the rack |
-| Cooling | Vent slots under every device. The top is open |
-| Printing | 3 parts (left / center / right). The largest is **180 × 160 × 43.6 mm**, so it fits any bed of 200 × 200 mm or more. No supports needed |
-| Joining | 12× M3 bolts + nuts, through bolted joint walls between the parts |
+| Size | 482.6 mm (19") wide, 88.1 mm tall (2U), 160 mm deep behind the rack rail |
+| Bays | 7 on a 60 mm pitch, each with a front window, a 12 mm label-tape recess (hostname) and a bay number |
+| Retention | Tool-free snap-in. A ledge on the cradle lip holds the screen edge, two flex hooks hold the port end, and a 1.2 mm recess stops sliding |
+| Cabling | A raised cable deck at 60 mm, one lane per bay separated by dividers. Each lane has **two strap anchors** (tunnels for 12 mm hook-and-loop straps or zip ties), and the bay number is molded into the rear edge |
+| Cooling | Vent slots under every device, open top, open cradle sides |
+| Printing | 3 parts (left / center / right). The largest is **180 × 160 × 88 mm**, so it fits any bed of 220 × 220 mm or more. No supports: every overhang is 45° or less and the deck bridges are at most 27 mm |
+| Joining | 14× M3 bolts + nuts, through bolted joint walls between the parts |
 
-![Empty bay: front ledge, rear snap hooks, recess and vents](images/detail_bay_empty.png)
+![Rear: cable deck and lanes](images/rear.png)
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `jetkvm_mini_7x_1u.scad` | Parametric source (OpenSCAD 2021.01 or newer) |
-| `stl/fit_test.stl` | **Print this first.** One bay, about 20 cm³. Use it to check the fit before printing the full set |
+| `jetkvm_mini_7x_2u.scad` | Parametric source (OpenSCAD 2021.01 or newer) |
+| `stl/fit_test.stl` | **Print this first.** One bay: front panel section and cradle, about 45 g |
 | `stl/left.stl` | Ears + bays 1–2 |
 | `stl/center.stl` | Bays 3–5 |
 | `stl/right.stl` | Bays 6–7 + ear |
-| `images/` | Renders |
+| `images/` | Renders. The devices, plugs and cables are drawn in for illustration only |
 
 ## Bill of materials
 
 | Qty | Item |
 |---|---|
 | 1 each | `left`, `center`, `right` (printed) |
-| 12 | M3×8 socket head screws (DIN 912). M3×10 also works but sticks out 2.5 mm into the lane |
-| 12 | M3 hex nuts (DIN 934) |
-| 4 | Rack screws + cage nuts (M6, 10-32 or 12-24; the slots are 6.6 × 10 mm) |
+| 14 | M3×8 socket head screws (DIN 912) |
+| 14 | M3 hex nuts (DIN 934) |
+| 4 | Rack screws + cage nuts (M6, 10-32 or 12-24). Each ear has 4 slots, 6.6 × 10 mm, so you can use 8 |
 | 14 | Hook-and-loop cable straps, 12 mm wide, about 150–200 mm long (2 per bay) |
-| 7 | Patch cables (Ethernet), plus the HDMI and USB-C cables for each target |
 
 ## Printing
 
-* **Material:** PETG or ASA. The snap hooks flex about 1.2 mm, and rack enclosures run warm. PLA will work but softens at around 55 °C, and its hooks are more likely to crack.
-* **Orientation:** as exported, floor on the bed. The front panel prints as a vertical wall.
-* **Settings:** 0.2 mm layers, 4 perimeters, 20–25 % infill, no supports. Use a brim if your material tends to warp (ASA).
-* **Material use (estimate, not from a slicer):** about 440 cm³ solid volume, roughly 400–450 g PETG for all three parts.
-* Every overhang is self-supporting: the window tops have chamfered corners, the nut traps print point-up, and the anchor roofs bridge 13 mm.
+* **Material:** PETG or ASA. The hooks flex about 1.2 mm, and racks run warm. PLA softens at around 55 °C.
+* **Orientation:** as exported, floor on the bed.
+* **Settings:** 0.2 mm layers, 4 perimeters, 15–20 % infill, no supports. Use a brim for ASA.
+* **Material use (estimate from the solid volume, not from a slicer):** about 760 cm³ solid, roughly 0.8–0.9 kg PETG for all three parts.
 
 ## Assembly
 
-1. **Fit test.** Print `fit_test.stl` and snap a JetKVM Mini in (step 5). It should sit in the recess with no rattle, and both rear hooks should click over its top edge. If it doesn't fit, adjust `fit`, `nub` or the `dev_*` values in the `.scad` and regenerate.
+1. **Fit test.** Print `fit_test.stl` and snap a Mini in (step 5). It should drop into the V with no rattle, and both hooks should click over the top edge at the port end. If it doesn't fit, adjust `fit`, `nub` or the `dev_*` values in the `.scad` and regenerate.
 2. **Nuts.** Press an M3 nut into each hex trap. The traps are on the **center** part's left joint wall and the **right** part's joint wall.
-3. **Join.** Stand all three parts face-down on a flat table so the front faces line up, then fit 6 bolts per joint. Insert each bolt from the counterbored side, which faces bay 2 or bay 5. Tighten until snug; don't crush the plastic.
-4. **Rack.** Mount the tray with 4 rack screws. Loaded with devices and cables it's roughly 1 kg, so the front ears alone are enough in a 2- or 4-post rack.
-5. **Insert a JetKVM Mini.** Display up, ports to the rear. Tilt the rear up, slide the front edge under the ledge behind the front panel, then press the rear down until both hooks click.
-   **To remove it,** push the two rear hooks outward (fingernail or a small flat screwdriver) and lift the rear.
-6. **Label.** Stick a 12 mm label tape with the hostname into the recess above each window.
+3. **Join.** Stand the three parts face-down on a flat table so the fronts line up, then fit 7 bolts per joint. Insert each bolt from the counterbored side, which faces bay 2 or bay 5. Reach the two bolts under the deck through the openings in the floor.
+4. **Rack.** Mount with at least 4 rack screws. With devices and cables it's roughly 1.5 kg.
+5. **Insert a JetKVM Mini** from above, screen facing you and ports up and back. Drop the screen edge (opposite the ports) into the bottom of the V, under the ledge on the lip. Then press the port end down onto the ramp until both hooks click.
+   **To remove it,** push the two hooks outward and tip the port end up. Devices go in and out from above, so you need space above the tray or have to slide it out of the rack.
+6. **Label.** Stick a 12 mm label tape with the hostname into the recess below each window.
 
 ## Cabling
-
-![Rear lanes with straps](images/detail_rear_lanes.png)
-
-Each bay has its own lane, as wide as the bay. Per bay:
 
 | Port on the Mini | Goes to |
 |---|---|
 | Ethernet (RJ45) | Your switch |
 | HDMI in | Video output of the target machine |
-| USB-C (host, monitor icon) | USB port of the target machine (keyboard, mouse, virtual media) |
+| USB-C (host, monitor icon) | USB port of the target machine |
 | USB-C EXT (lightning icon) | Optional 5 V power (see below) |
 
-1. Plug the cables in **before** strapping. There's about 43 mm from the device's rear face to the first anchor, so straight plugs with overmolds up to about 40 mm long fit. Right-angle plugs aren't needed.
-2. Run the cables straight back in the bay's lane. Thread one strap through each of the two tunnel anchors and wrap it around the bundle. Leave about 1 cm of slack between plug and first anchor so the ports never carry strain.
-3. The cables leave over the rounded rear edge. The bay number molded into the floor there reads correctly from behind the rack. Mark the far end of each cable with the same number.
-4. Strapped bundles sit about 15 mm above the floor, well inside the 1U envelope, so equipment directly above isn't touched.
+1. Plug in while the tray is accessible. You plug in downward at 45°, which pushes the Mini deeper into its cradle. Straight plugs up to about 40 mm long fit under the 2U ceiling.
+2. Let each cable curve back onto the deck in its own lane. Thread one strap through each of the two anchors and wrap it around the bundle. Leave a little slack between plug and first anchor so the ports never carry strain.
+3. The cables leave the rear of the deck at about 65 mm height. The bay number molded into the rear edge reads correctly from behind the rack. Mark the far end of each cable with it.
 
-**Power.** The Mini draws 5 V at up to 500 mA, so all seven together need at most 17.5 W. Reviews say many hosts can power it through the host USB-C port alone, which means one cable fewer. Otherwise feed the EXT port from a multi-port USB charger of at least 30 W, routed through the same lane.
+**Power.** The Mini draws 5 V at up to 500 mA, so all seven together need at most 17.5 W. Reviews say many hosts can power it through the host USB-C port alone. Otherwise feed the EXT port from a multi-port USB charger of at least 30 W, routed through the same lane.
 
 ## Customizing
 
-Open the `.scad` in OpenSCAD and use the Customizer, or pass `-D name=value` on the command line. The most useful parameters:
+Open the `.scad` in OpenSCAD and use the Customizer, or pass `-D name=value`. The most useful parameters:
 
 | Parameter | Default | Meaning |
 |---|---|---|
+| `tilt` | 45 | Screen angle from horizontal. 45 is the most that fits 2U with cables and keeps every overhang printable. Lower values make cabling easier but show the screen at a flatter angle |
 | `dev_w`, `dev_d`, `dev_h` | 42, 42, 23 | Device size |
 | `fit` | 0.3 | Clearance per side |
 | `nub` | 1.5 | How far the hooks reach over the device's top edge |
-| `hook_from_rear` | 7 | Hook position. Move it if a side button sits there |
+| `win_w`, `win_z0`, `win_z1` | 40, 22, 75 | Front window per bay |
+| `deck_z` | 60 | Height of the cable deck |
 | `bays`, `pitch` | 7, 60 | Number of bays and their spacing |
-| `depth` | 160 | Tray depth |
-| `anchor_y` | [100, 135] | Strap anchor positions |
 | `split_after` | [2, 5] | Where the parts are cut. Keep each part narrower than your bed |
 
 Regenerate the STLs:
 
 ```sh
 for p in fit_test left center right; do
-  openscad -D "part=\"$p\"" -o stl/$p.stl jetkvm_mini_7x_1u.scad
+  openscad -D "part=\"$p\"" -o stl/$p.stl jetkvm_mini_7x_2u.scad
 done
 ```
 
+![Fit test from behind: cradle, hooks and lip](images/fit_test_rear.png)
+
 ## Design notes and assumptions
 
-* **Device geometry.** The model uses JetKVM's published size, **42 × 42 × 23 mm**. It also follows reviews and the docs, which put the Ethernet, HDMI and both USB-C ports on one edge and the 240×240 display on the large face. I couldn't download JetKVM's official STEP model while building this, so print the fit test first. If you have the STEP file, compare it against `dev_*`.
-* **The display faces up, so it isn't visible when the tray is racked.** This can't be avoided in 1U. The display face is 42 mm across, and a 1U slot is only 44.45 mm tall, which leaves no room for the floor and walls if the device stood upright.
-* **Buttons and front edge.** The dividers beside each device are only 8 mm tall, and the hooks occupy just the rear 11 mm of each side. That keeps side buttons reachable. The front window exposes most of the device's front edge.
-* The Mini W (Wi-Fi model) has the same rear layout minus the RJ45 port. It should fit the same bays, but its dimensions weren't confirmed separately, so use the fit test.
+* **Device geometry.** The model uses JetKVM's published size, **42 × 42 × 23 mm**. It also follows reviews and the docs, which put the Ethernet, HDMI and both USB-C ports on one edge and the 240×240 screen on the large face. I couldn't download JetKVM's official STEP model while building this, so print the fit test first.
+* **Screen orientation.** The cradle holds the Mini as it would sit on a desk with its cables facing away from you. I couldn't confirm which way the UI is drawn relative to the ports, so check that the screen reads upright with the fit test.
+* **Side buttons stay reachable.** The device's sides are open apart from the hooks at the port end.
+* The Mini W (Wi-Fi model) has the same port layout minus the RJ45 port. It should fit the same bays, but its dimensions weren't confirmed separately, so use the fit test.
